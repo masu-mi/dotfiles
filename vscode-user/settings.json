@@ -33,5 +33,7 @@
     "extensions.autoCheckUpdates": false,
     "chat.mcp.discovery.enabled": {
         "claude-desktop": true
-    }
+    },
+    "atlascode.rovodev.showEntitlementNotifications": false,
+    "lean4.alwaysAskBeforeInstallingLeanVersions": false
 }

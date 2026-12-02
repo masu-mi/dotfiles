@@ -6,3 +6,5 @@ typeset -U path PATH
 SH_DIR=${HOME}/dotfiles/sh
 . ${SH_DIR}/bootfuncs.sh
 . ${SH_DIR}/path.sh
+
+export PATH="$HOME/.elan/bin:$PATH"
