@@ -31,3 +31,6 @@ mise install
 ./scripts/install-npmtools.sh
 
 curl -sSL https://aka.ms/apm-unix | sh
+
+# e-Gov法令MCP を各AIツールの設定へ登録
+PATH="${HOME}/.local/share/mise/shims:${PATH}" ./scripts/mcp-egov-law-sync.sh || echo "[WARN] mcp-egov-law-sync failed"

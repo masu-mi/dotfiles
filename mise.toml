@@ -22,6 +22,9 @@ go = "1.24.5"
 "go:github.com/charmbracelet/glow/v2" = "latest"
 neovim = "0.11.4"
 node = "26.12.1"
+# e-Gov法令MCP (bin/mcp-egov-law)。DL数が少なく mise に弾かれるため、中身を確認した版に限って許可する。
+# 0.1.1 は provenance 無しで trust policy に弾かれるため、provenance 付きの 0.1.0 に固定（2026-12-02）
+"npm:@codeagentjp/egov-law-mcp" = { version = "0.1.0", allow_low_downloads = true }
 python = "3.13.3"
 rust = "1.95.0"
 "aqua:tmux/tmux-builds" = "3.7c"

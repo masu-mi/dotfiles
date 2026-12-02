@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# e-Gov法令 MCPサーバー起動ラッパー（全ツール共通の入口 / macOS・Linux共通）
+# パッケージ (@codeagentjp/egov-law-mcp) と Node の版は dotfiles の mise.toml で管理する。
+# GUIアプリ（Claude Desktop等）はログインシェルのPATHを継承しないため、mise の場所をここで解決する。
+set -euo pipefail
+DOTFILES="$(cd "$(dirname "$(readlink "$0" 2>/dev/null || echo "$0")")/.." && pwd)"
+
+MISE=""
+for m in "${MISE_BIN:-}" "$(command -v mise 2>/dev/null || true)" \
+  "$HOME/.local/bin/mise" /opt/homebrew/bin/mise /usr/local/bin/mise /home/linuxbrew/.linuxbrew/bin/mise; do
+  [ -n "$m" ] && [ -x "$m" ] && { MISE="$m"; break; }
+done
+[ -n "$MISE" ] || { echo "mcp-egov-law: mise が見つかりません。MISE_BIN を設定してください" >&2; exit 127; }
+
+# dotfiles の mise.toml を基準に実行（呼び出し元のcwdにあるプロジェクト設定の影響を受けない）
+exec "$MISE" exec -C "$DOTFILES" -- egov-law-mcp "$@"
